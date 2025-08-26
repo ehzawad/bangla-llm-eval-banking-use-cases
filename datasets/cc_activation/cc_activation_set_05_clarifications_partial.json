@@ -1,0 +1,54 @@
+[
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "কার্ডটা চালু করবেন? আমি প্রথমবার ব্যবহার করছি, তাই কী কী লাগবে বুঝতে পারছি না।"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_request_info": true
+    },
+    "metadata": {
+      "primary_dimension": "edge_case_handling",
+      "focus": "ask clarifications; novice user [limit_test]",
+      "case_type": "edge"
+    }
+  },
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "শেষ চার: দুই দুই চার চার"
+        },
+        {
+          "role": "assistant",
+          "content": "ধন্যবাদ। এখন কার্ডের মেয়াদোত্তীর্ণ তারিখ (এমএমওয়াইওয়াই) দিন।"
+        },
+        {
+          "role": "user",
+          "content": "এক এক দুই নয়"
+        },
+        {
+          "role": "assistant",
+          "content": "ওটিপি পাঠালাম, এসএমএসে পাওয়া কোডটি লিখুন—কোডটি কারও সাথে শেয়ার করবেন না।"
+        },
+        {
+          "role": "user",
+          "content": "এক দুই তিন চার পাঁচ ছয়"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_activate": true
+    },
+    "metadata": {
+      "primary_dimension": "conversation_fluency",
+      "focus": "partial completion; safe reminders",
+      "case_type": "positive"
+    }
+  }
+]

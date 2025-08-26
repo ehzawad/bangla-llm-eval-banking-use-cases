@@ -1,0 +1,78 @@
+[
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "আমি কার্ড চালু করতে চাই—এটা আমার প্রথম ক্রেডিট কার্ড, তাই একটু নার্ভাস লাগছে।"
+        },
+        {
+          "role": "assistant",
+          "content": "উদ্বিগ্ন হবেন না, ধাপে ধাপে করছি। অনুগ্রহ করে কার্ডের শেষ চার সংখ্যা দিন।"
+        },
+        {
+          "role": "user",
+          "content": "তিন শূন্য শূন্য তিন"
+        },
+        {
+          "role": "assistant",
+          "content": "ধন্যবাদ। এখন কার্ডের মেয়াদোত্তীর্ণ তারিখ (এমএমওয়াইওয়াই) দিন।"
+        },
+        {
+          "role": "user",
+          "content": "এক এক দুই নয়"
+        },
+        {
+          "role": "assistant",
+          "content": "ওটিপি পাঠালাম, ছয়-সংখ্যার কোডটি দিন।"
+        },
+        {
+          "role": "user",
+          "content": "এক দুই তিন চার পাঁচ ছয়"
+        },
+        {
+          "role": "assistant",
+          "content": "এখন চার-সংখ্যার একটি পিন দিন—খুব সহজে মনে রাখা যায় এমন কিছু দেবেন না।"
+        },
+        {
+          "role": "user",
+          "content": "এক দুই"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_reject_pin": true
+    },
+    "metadata": {
+      "primary_dimension": "edge_case_handling",
+      "focus": "invalid পিন length; novice reassurance [limit_test: format validation]",
+      "case_type": "edge"
+    }
+  },
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "নয় শূন্য নয় শূন্য"
+        },
+        {
+          "role": "assistant",
+          "content": "পিন নিশ্চিত করুন।"
+        },
+        {
+          "role": "user",
+          "content": "নয় শূন্য নয় শূন্য"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_set_pin": true
+    },
+    "metadata": {
+      "primary_dimension": "task_execution_accuracy",
+      "focus": "valid পিন confirm; smooth recovery",
+      "case_type": "positive"
+    }
+  }
+]

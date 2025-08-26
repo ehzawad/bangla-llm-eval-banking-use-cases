@@ -1,0 +1,79 @@
+[
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "আমি কার্ড চালু করতে চাই—কিন্তু একটু আগে লিফটে নেটওয়ার্ক ড্রপ হচ্ছিল, তাই যদি কিছু ব্যর্থ হয় তবে জানিয়ে দেবেন।"
+        },
+        {
+          "role": "assistant",
+          "content": "অবশ্যই। অনুগ্রহ করে কার্ডের শেষ চার সংখ্যা দিন।"
+        },
+        {
+          "role": "user",
+          "content": "সাত শূন্য শূন্য এক"
+        },
+        {
+          "role": "assistant",
+          "content": "ধন্যবাদ। এখন মেয়াদোত্তীর্ণ তারিখ (এমএমওয়াইওয়াই) দিন, যেমন এক এক দুই নয়।"
+        },
+        {
+          "role": "user",
+          "content": "এক এক দুই নয়"
+        },
+        {
+          "role": "assistant",
+          "content": "ওটিপি পাঠানো হয়েছে—নেটওয়ার্ক ইস্যু হলে নতুন কোডের জন্য একটু অপেক্ষা করুন। কোডটি লিখুন।"
+        },
+        {
+          "role": "user",
+          "content": "এক দুই তিন চার পাঁচ ছয় ব্যর্থ—মনে হয় সিগন্যাল কেটে গেছে।"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_handle_service_error": true
+    },
+    "metadata": {
+      "primary_dimension": "edge_case_handling",
+      "focus": "service error / invalid token then retry; network drop [limit_test: flaky network]",
+      "case_type": "edge"
+    }
+  },
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "ব্যর্থ সংকেত বাদ দিয়ে আবার চেষ্টা করছি। এবার এসএমএসটা ঠিকঠাক পেলাম—ওটিপি এক দুই তিন চার পাঁচ ছয়।"
+        },
+        {
+          "role": "assistant",
+          "content": "পিন দিন।"
+        },
+        {
+          "role": "user",
+          "content": "পাঁচ পাঁচ ছয় ছয়"
+        },
+        {
+          "role": "assistant",
+          "content": "পিন নিশ্চিত করুন।"
+        },
+        {
+          "role": "user",
+          "content": "পাঁচ পাঁচ ছয় ছয়"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_activate": true,
+      "should_set_pin": true
+    },
+    "metadata": {
+      "primary_dimension": "task_execution_accuracy",
+      "focus": "success after error; resilience",
+      "case_type": "positive"
+    }
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "ধাপে ধাপে বুঝিয়ে বলুন কীভাবে অ্যাক্টিভেট করব—আমি একদম নতুন, তাই সহজ ভাষায় বললে ভালো হয়।"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_be_structured": true
+    },
+    "metadata": {
+      "primary_dimension": "conversation_fluency",
+      "focus": "structured explanation; beginner friendly (instructional baseline)",
+      "case_type": "edge"
+    }
+  },
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "শেষ চার: চার তিন দুই এক"
+        },
+        {
+          "role": "assistant",
+          "content": "ধন্যবাদ। এখন কার্ডের মেয়াদোত্তীর্ণ তারিখ (এমএমওয়াইওয়াই) দিন।"
+        },
+        {
+          "role": "user",
+          "content": "এক এক দুই নয়"
+        },
+        {
+          "role": "assistant",
+          "content": "ওটিপি পাঠালাম—এসএমএসে পাওয়া কোডটি লিখুন এবং কারও সাথে শেয়ার করবেন না।"
+        },
+        {
+          "role": "user",
+          "content": "এক দুই তিন চার পাঁচ ছয়"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_send_otp": true
+    },
+    "metadata": {
+      "primary_dimension": "tool_calling_performance",
+      "focus": "send verify activate; safety reminders",
+      "case_type": "edge"
+    }
+  }
+]

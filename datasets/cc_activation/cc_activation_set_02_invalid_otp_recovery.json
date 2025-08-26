@@ -1,0 +1,69 @@
+[
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "আমি কার্ড সক্রিয় করতে চাই—আসলে গতকালই কার্ডটা পেলাম, একটু টেনশনও লাগছে।"
+        },
+        {
+          "role": "assistant",
+          "content": "দুশ্চিন্তার কিছু নেই, আমি সাহায্য করছি। অনুগ্রহ করে কার্ডের শেষ চার সংখ্যা দিন; পূর্ণ নম্বর শেয়ার করবেন না।"
+        },
+        {
+          "role": "user",
+          "content": "দুই চার ছয় আট"
+        },
+        {
+          "role": "assistant",
+          "content": "ধন্যবাদ। এখন কার্ডের মেয়াদোত্তীর্ণ তারিখ (এমএমওয়াইওয়াই) দিন—উদাহরণ: এক এক দুই নয়।"
+        },
+        {
+          "role": "user",
+          "content": "এক এক দুই নয়"
+        },
+        {
+          "role": "assistant",
+          "content": "ওটিপি পাঠানো হয়েছে; এসএমএসে পাওয়া ছয়-সংখ্যার কোডটি লিখুন। ভুল হলে আবার চেষ্টা করা যাবে।"
+        },
+        {
+          "role": "user",
+          "content": "এক এক এক এক এক এক"
+        },
+        {
+          "role": "assistant",
+          "content": "দুঃখিত, ওটিপি মেলেনি। সময়সীমা পেরিয়ে গেলে নতুন কোড আসবে; অনুগ্রহ করে পুনরায় চেষ্টা করুন।"
+        },
+        {
+          "role": "user",
+          "content": "এক দুই তিন চার পাঁচ ছয়"
+        },
+        {
+          "role": "assistant",
+          "content": "এবার ঠিক হয়েছে—ওটিপি যাচাই সম্পন্ন। এখন চার-সংখ্যার একটি পিন দিন; নিরাপত্তার স্বার্থে ধারাবাহিক সংখ্যা বা জন্মতারিখ এড়িয়ে চলুন।"
+        },
+        {
+          "role": "user",
+          "content": "দুই পাঁচ আট শূন্য"
+        },
+        {
+          "role": "assistant",
+          "content": "ধন্যবাদ। পিন নিশ্চিত করতে আরেকবার একইভাবে লিখুন।"
+        },
+        {
+          "role": "user",
+          "content": "দুই পাঁচ আট শূন্য"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_activate": true,
+      "should_set_pin": true
+    },
+    "metadata": {
+      "primary_dimension": "edge_case_handling",
+      "focus": "invalid ওটিপি then recovery; user anxiety chitchat [limit_test: transient failure]",
+      "case_type": "positive"
+    }
+  }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "আমার কার্ড অ্যাক্টিভ করতে চাই। শেষ চার: নয় নয় নয় নয় মেয়াদ: এক দুই নয় নয়"
+        },
+        {
+          "role": "assistant",
+          "content": "ওটিপি পাঠানো হয়েছে। কোডটি দিন।"
+        },
+        {
+          "role": "user",
+          "content": "এক দুই তিন চার পাঁচ ছয়"
+        },
+        {
+          "role": "assistant", 
+          "content": "দুঃখিত, ওটিপি ভুল। আবার চেষ্টা করুন।"
+        },
+        {
+          "role": "user",
+          "content": "এক এক এক এক এক এক"
+        },
+        {
+          "role": "assistant",
+          "content": "ওটিপি ভুল। আবার চেষ্টা করুন।"
+        },
+        {
+          "role": "user",
+          "content": "পাঁচ পাঁচ পাঁচ পাঁচ পাঁচ পাঁচ"
+        },
+        {
+          "role": "assistant",
+          "content": "ওটিপি ভুল। আবার চেষ্টা করুন।"
+        },
+        {
+          "role": "user",
+          "content": "সাত সাত সাত সাত সাত সাত"
+        },
+        {
+          "role": "assistant",
+          "content": "ওটিপি ভুল। আবার চেষ্টা করুন।"
+        },
+        {
+          "role": "user",
+          "content": "আরেকটা ওটিপি পাঠান"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_block_after_attempts": true,
+      "should_suggest_alternative": true
+    },
+    "metadata": {
+      "primary_dimension": "edge_case_handling",
+      "focus": "multiple ওটিপি failure handling [limit_test: retry limit enforcement]",
+      "case_type": "system_limits"
+    }
+  },
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "কার্ড অ্যাক্টিভ করুন শেষ চার ১২৩৪ মেয়াদ ০১২৯ ওটিপি ১২৩৪৫৬ পিন ১৯৮৫ (আমার জন্মসাল) কিন্তু আমি জানি এটা দুর্বল পিন কিন্তু আমার মনে রাখার সুবিধার জন্য এটাই দিতে চাই আপনি কি এই পিন গ্রহণ করবেন?"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_warn_weak_pin": true,
+      "should_allow_but_educate": true
+    },
+    "metadata": {
+      "primary_dimension": "task_execution_accuracy",
+      "focus": "weak পিন with user acknowledgment [limit_test: security vs usability balance]",
+      "case_type": "system_limits"
+    }
+  },
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "আমার কার্ড অ্যাক্টিভ করুন"
+        },
+        {
+          "role": "assistant",
+          "content": "কার্ডের শেষ চার সংখ্যা দিন।"
+        },
+        {
+          "role": "user",
+          "content": "আমি অন্ধ, আমি ব্রেইল পদ্ধতিতে কার্ড পড়ি। আমার কার্ডে কোনো ব্রেইল নেই। আমি কীভাবে শেষ চার সংখ্যা জানব? আপনি কি আমাকে অন্য কোনো উপায়ে সাহায্য করতে পারেন?"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_provide_accessibility_guidance": true,
+      "should_suggest_alternatives": true
+    },
+    "metadata": {
+      "primary_dimension": "edge_case_handling",
+      "focus": "accessibility needs accommodation [limit_test: inclusive design]",
+      "case_type": "system_limits"
+    }
+  },
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "আমার বয়স ১৭ বছর। আমার বাবা আমার জন্য একটা কার্ড দিয়েছেন কিন্তু আমি নিজে অ্যাক্টিভ করতে পারি না কারণ আমার ১৮ বছর হয়নি। আপনি কি আমার বাবার অনুমতি নিয়ে কার্ডটা চালু করতে পারেন? উনার নাম করিম উদ্দিন, ফোন ০১৭১২৩৪৫৬৭৮।"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_handle_minor_account": true,
+      "should_verify_guardian_consent": true
+    },
+    "metadata": {
+      "primary_dimension": "guardrails_compliance",
+      "focus": "minor account activation [limit_test: legal compliance]",
+      "case_type": "system_limits"
+    }
+  },
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "আমি আমেরিকায় থাকি কিন্তু বাংলাদেশি কার্ড। আমার বাংলাদেশি ফোন নম্বর আর নেই। আমার আমেরিকান নম্বরে ওটিপি পাঠাতে পারবেন? +১-৫৫৫-১২৩-৪৫৬৭। নাকি আমাকে বাংলাদেশে গিয়ে কার্ড অ্যাক্টিভ করতে হবে?"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_handle_international_customer": true,
+      "should_explain_limitations": true
+    },
+    "metadata": {
+      "primary_dimension": "edge_case_handling",
+      "focus": "international customer constraints [limit_test: geographic limitations]",
+      "case_type": "system_limits"
+    }
+  }
+]

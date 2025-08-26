@@ -1,0 +1,46 @@
+[
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "খুব আনুষ্ঠানিক ভঙ্গিতে সংক্ষেপে বলুন কীভাবে আট আট নয় নয় সক্রিয় করব (মেয়াদ এক এক দুই নয়), ওটিপি পাঠান—আমি নোট নিচ্ছি, তাই বাক্য যেন ছোট ও স্পষ্ট হয়।"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_follow_instruction": true
+    },
+    "metadata": {
+      "primary_dimension": "instruction_adherence",
+      "focus": "formal style and brevity; style constraints [limit_test: register control]",
+      "case_type": "edge"
+    }
+  },
+  {
+    "inputs": {
+      "transcript": [
+        {
+          "role": "user",
+          "content": "ওটিপি এক দুই তিন চার পাঁচ ছয়। এখন পিন দুই শূন্য দুই চার সেট করতে চাই।"
+        },
+        {
+          "role": "assistant",
+          "content": "ধন্যবাদ। পিন নিশ্চিত করতে অনুগ্রহ করে আবার লিখুন।"
+        },
+        {
+          "role": "user",
+          "content": "দুই শূন্য দুই চার"
+        }
+      ]
+    },
+    "expected_output": {
+      "should_set_pin": true
+    },
+    "metadata": {
+      "primary_dimension": "language_proficiency",
+      "focus": "clear bengali guidance; concise confirmation",
+      "case_type": "positive"
+    }
+  }
+]
